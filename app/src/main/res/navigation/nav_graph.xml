@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/splashFragment">
+
+    <fragment
+        android:id="@+id/splashFragment"
+        android:name="com.markeskander.teamsync.presentation.ui.splash.SplashFragment"
+        android:label="Splash">
+        <action
+            android:id="@+id/action_splashFragment_to_loginFragment"
+            app:destination="@id/loginFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+        <action
+            android:id="@+id/action_splashFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/splashFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.markeskander.teamsync.presentation.ui.auth.LoginFragment"
+        android:label="Login">
+        <action
+            android:id="@+id/action_loginFragment_to_registerFragment"
+            app:destination="@id/registerFragment" />
+        <action
+            android:id="@+id/action_loginFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/loginFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/registerFragment"
+        android:name="com.markeskander.teamsync.presentation.ui.auth.RegisterFragment"
+        android:label="Register">
+        <action
+            android:id="@+id/action_registerFragment_to_homeFragment"
+            app:destination="@id/homeFragment"
+            app:popUpTo="@id/registerFragment"
+            app:popUpToInclusive="true" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.markeskander.teamsync.presentation.ui.home.HomeFragment"
+        android:label="Home">
+    <action
+        android:id="@+id/action_homeFragment_to_workspaceListFragment"
+        app:destination="@id/workspaceListFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/workspaceListFragment"
+        android:name="com.markeskander.teamsync.presentation.ui.workspace.WorkspaceListFragment"
+        android:label="Workspaces" >
+        <action
+            android:id="@+id/action_workspaceList_to_workspaceDetail"
+            app:destination="@id/workspaceDetailFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/workspaceDetailFragment"
+        android:name="com.markeskander.teamsync.presentation.ui.workspace.detail.WorkspaceDetailFragment"
+        android:label="Workspace Detail" >
+        <action
+            android:id="@+id/action_workspaceDetail_to_taskBoard"
+            app:destination="@id/taskBoardFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/taskBoardFragment"
+        android:name="com.markeskander.teamsync.presentation.ui.task.TaskBoardFragment"
+        android:label="Task Board" />
+
+</navigation>
